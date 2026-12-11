@@ -1,78 +1,1123 @@
-<!doctype html>
-<html lang="pt-BR">
-
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Hosiartesanal</title>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@400;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hosiartesanal — Saboaria Artesanal por Hosana</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FDFBF7',
+              100: '#F8F4EC',
+              200: '#EFE7D8',
+            },
+            sage: {
+              50: '#F2F6F2',
+              100: '#E1EBE2',
+              500: '#557A59',
+              600: '#436347',
+              700: '#354F38',
+              800: '#273A29',
+            },
+            honey: {
+              500: '#C67D3E',
+              600: '#AD682E',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FDFBF7;
+      color: #1F2922;
+      font-family: 'Inter', sans-serif;
+    }
+    .hero-light-overlay {
+      background: linear-gradient(
+        90deg,
+        rgba(253, 251, 247, 0.94) 0%,
+        rgba(253, 251, 247, 0.84) 38%,
+        rgba(253, 251, 247, 0.35) 68%,
+        rgba(253, 251, 247, 0.05) 100%
+      );
+    }
+    @media (max-width: 768px) {
+      .hero-light-overlay {
+        background: linear-gradient(
+          180deg,
+          rgba(253, 251, 247, 0.92) 0%,
+          rgba(253, 251, 247, 0.78) 55%,
+          rgba(253, 251, 247, 0.35) 100%
+        );
+      }
+    }
+    .glass-nav {
+      background: rgba(253, 251, 247, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .card-hover {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 35px -12px rgba(39, 58, 41, 0.12);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
 </head>
+<body class="antialiased selection:bg-sage-100 selection:text-sage-800">
 
-<body>
-    <main>
-        <!-- Apresentação principal -->
-        <section class="hero">
-            <div>
-                <h1>Hosiartesanal</h1>
-                <p>Sabão artesanal feito à mão, com carinho, pela Hosana.</p>
-                <a class="btn" target="_blank" rel="noopener"
-                    href="https://wa.me/5581994229406?text=Ol%C3%A1%20Hosana!%20Quero%20saber%20sobre%20os%20sab%C3%B5es.">Falar
-                    no WhatsApp</a>
+  <!-- Header -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-cream-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
+      <a href="#inicio" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-10 h-10 rounded-full bg-sage-600 text-white flex items-center justify-center shadow-sm group-hover:bg-sage-700 transition-colors">
+          <i data-lucide="leaf" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <span class="font-serif text-xl font-bold tracking-tight text-sage-800 block leading-none">Hosiartesanal</span>
+          <span class="text-[11px] uppercase tracking-[0.18em] text-honey-600 font-semibold">por Hosana</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-700">
+        <a href="#inicio" class="hover:text-sage-600 transition-colors">Início</a>
+        <a href="#saboes" class="hover:text-sage-600 transition-colors">Sabões</a>
+        <a href="#encomendas" class="hover:text-sage-600 transition-colors">Encomendas</a>
+        <a href="#sobre" class="hover:text-sage-600 transition-colors">Sobre Hosana</a>
+        <a href="#faq" class="hover:text-sage-600 transition-colors">Dúvidas</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="open-cart-btn" type="button" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-cream-100 hover:bg-cream-200 text-sage-800 text-sm font-medium transition-colors border border-cream-200">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Sacola</span>
+          <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-sage-600 text-white text-xs font-bold">0</span>
+        </button>
+
+        <a href="https://wa.me/5581996229606?text=Ol%C3%A1%20Hosana!%20Vim%20pelo%20site%20e%20gostaria%20de%20conhecer%20os%20sab%C3%B5es%20artesanais." target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold shadow-sm transition-all">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>WhatsApp</span>
+        </a>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Abrir menu" class="md:hidden p-2 rounded-lg text-stone-700 hover:bg-cream-200 transition-colors">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-cream-200 bg-cream-50 px-4 py-4 space-y-2">
+      <a href="#inicio" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-cream-100">Início</a>
+      <a href="#saboes" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-cream-100">Sabões Artesanais</a>
+      <a href="#encomendas" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-cream-100">Calculadora de Encomendas</a>
+      <a href="#sobre" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-cream-100">Sobre Hosana</a>
+      <a href="#faq" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-stone-700 hover:bg-cream-100">Perguntas Frequentes</a>
+      <a href="https://wa.me/5581996229606?text=Ol%C3%A1%20Hosana!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 w-full mt-2 px-4 py-2.5 rounded-full bg-sage-600 text-white text-sm font-semibold">
+        <i data-lucide="message-circle" class="w-4 h-4"></i>
+        <span>Falar com Hosana (81) 99622-9606</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section with Bright Workshop Background -->
+  <section id="inicio" class="relative overflow-hidden min-h-[560px] lg:min-h-[640px] flex items-center border-b border-cream-200">
+    <!-- Background Image: Not too dark, bright and welcoming -->
+    <img
+      src="hosana-na-oficina.jpeg"
+      alt="Hosana em sua oficina artesanal de sabões naturais"
+      class="absolute inset-0 w-full h-full object-cover object-right md:object-center brightness-105 contrast-[0.98]"
+    />
+    <!-- Light luminous gradient overlay -->
+    <div class="absolute inset-0 hero-light-overlay"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
+      <div class="max-w-xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-sage-100 shadow-sm text-sage-700 text-xs font-semibold tracking-wide uppercase mb-6">
+          <span class="w-2 h-2 rounded-full bg-sage-500 animate-pulse"></span>
+          Produção 100% Artesanal • Recife, PE
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-sage-800 leading-[1.1] tracking-tight mb-5">
+          O cuidado puro em cada <span class="italic text-honey-600 font-semibold">barra de sabão.</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-stone-700 leading-relaxed mb-8 bg-white/55 sm:bg-transparent p-3 sm:p-0 rounded-xl backdrop-blur-[2px] sm:backdrop-blur-none">
+          Feitos à mão pela <strong>Hosana</strong> com óleos selecionados, corte tradicional e cura natural. Espuma macia, rendimento surpreendente e carinho para sua casa e sua pele.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3.5">
+          <a href="#saboes" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm shadow-md shadow-sage-700/15 transition-all">
+            <span>Explorar Sabões</span>
+            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+          </a>
+
+          <a href="https://wa.me/5581996229606?text=Ol%C3%A1%20Hosana!%20Vi%20o%20seu%20site%20e%20quero%20encomendar%20sab%C3%B5es." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/95 hover:bg-white text-sage-800 font-semibold text-sm border border-cream-200 shadow-sm transition-all">
+            <i data-lucide="phone" class="w-4 h-4 text-sage-600"></i>
+            <span>(81) 99622-9606</span>
+          </a>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center gap-6 text-xs sm:text-sm text-stone-700 font-medium">
+          <div class="flex items-center gap-1.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-sage-600"></i>
+            <span>Ingredientes selecionados</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-sage-600"></i>
+            <span>Corte manual & alta durabilidade</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits Strip -->
+  <section class="bg-white border-b border-cream-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-cream-50 border border-cream-200/70">
+          <div class="w-10 h-10 rounded-xl bg-sage-100 text-sage-700 flex items-center justify-center shrink-0">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-semibold text-sage-800 text-sm">Alto Rendimento</h3>
+            <p class="text-xs text-stone-600 mt-1 leading-relaxed">Barras densas que não derretem rápido e fazem espuma rica do início ao fim.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-cream-50 border border-cream-200/70">
+          <div class="w-10 h-10 rounded-xl bg-sage-100 text-sage-700 flex items-center justify-center shrink-0">
+            <i data-lucide="sprout" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-semibold text-sage-800 text-sm">Receita Natural</h3>
+            <p class="text-xs text-stone-600 mt-1 leading-relaxed">Sem excessos químicos agressivos, pensado para o cuidado diário e a limpeza eficiente.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-cream-50 border border-cream-200/70">
+          <div class="w-10 h-10 rounded-xl bg-sage-100 text-sage-700 flex items-center justify-center shrink-0">
+            <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-semibold text-sage-800 text-sm">Feito por Hosana</h3>
+            <p class="text-xs text-stone-600 mt-1 leading-relaxed">Atendimento direto, carinhoso e personalizado pelo WhatsApp para cada pedido.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-cream-50 border border-cream-200/70">
+          <div class="w-10 h-10 rounded-xl bg-sage-100 text-sage-700 flex items-center justify-center shrink-0">
+            <i data-lucide="package-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-semibold text-sage-800 text-sm">Pronta Entrega & Kits</h3>
+            <p class="text-xs text-stone-600 mt-1 leading-relaxed">Peça barras avulsas, pacotes familiares ou encomendas especiais sob medida.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog Section -->
+  <section id="saboes" class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-honey-600">Catálogo Hosiartesanal</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sage-800 mt-2">Nossos Sabões em Destaque</h2>
+          <p class="text-stone-600 text-sm sm:text-base mt-2 max-w-2xl">
+            Escolha suas barras favoritas, monte sua sacola e envie o pedido direto para o WhatsApp da Hosana.
+          </p>
+        </div>
+
+        <!-- Search Box -->
+        <div class="relative w-full md:w-72">
+          <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input
+            id="product-search"
+            type="text"
+            placeholder="Buscar sabão, aveia, barra..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-cream-200 text-sm text-stone-800 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-500/30 focus:border-sage-500"
+          />
+        </div>
+      </div>
+
+      <!-- Category Filters -->
+      <div id="category-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-8">
+        <button data-category="todos" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all bg-sage-600 text-white shadow-sm shrink-0">Todos</button>
+        <button data-category="banho" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all bg-white text-stone-700 border border-cream-200 hover:bg-cream-100 shrink-0">Banho & Pele</button>
+        <button data-category="casa" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all bg-white text-stone-700 border border-cream-200 hover:bg-cream-100 shrink-0">Casa & Roupas</button>
+        <button data-category="kits" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all bg-white text-stone-700 border border-cream-200 hover:bg-cream-100 shrink-0">Kits Econômicos</button>
+      </div>
+
+      <!-- Products Grid -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+      <!-- Empty State -->
+      <div id="empty-products" class="hidden text-center py-14 bg-white rounded-3xl border border-cream-200">
+        <i data-lucide="search-x" class="w-10 h-10 text-stone-400 mx-auto mb-3"></i>
+        <p class="font-medium text-stone-700">Nenhum sabão encontrado para essa busca.</p>
+        <button id="reset-filters-btn" type="button" class="mt-3 text-sm font-semibold text-sage-600 hover:underline">Limpar filtros</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Custom Order / Bulk Calculator -->
+  <section id="encomendas" class="py-16 bg-sage-50/70 border-y border-cream-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-honey-600">Encomendas & Atacado</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sage-800 mt-2">Monte seu Lote Personalizado</h2>
+          <p class="text-stone-600 text-sm sm:text-base mt-3 leading-relaxed">
+            Precisa de sabões para o mês todo, revenda, ou lembrancinhas especiais? Simule a quantidade de barras e garanta desconto progressivo direto com a Hosana.
+          </p>
+
+          <div class="mt-6 space-y-3 text-sm text-stone-700">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-sage-600 text-white text-xs font-bold flex items-center justify-center">1</span>
+              <span>A partir de <strong>10 barras</strong>: 10% de desconto automático</span>
             </div>
-            <div>
-                <img class="foto"
-                    src="https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=800&q=80"
-                    onerror="this.onerror=null;this.src='https://placehold.co/600x400/eef4ee/20372c?text=Sabonete+Artesanal';"
-                    alt="Mãos segurando um sabonete artesanal amarelo">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-sage-600 text-white text-xs font-bold flex items-center justify-center">2</span>
+              <span>A partir de <strong>25 barras</strong>: 18% de desconto automático</span>
             </div>
-        </section>
+          </div>
+        </div>
 
-        <!-- Catálogo de produtos -->
-        <h2>Nossos sabões</h2>
-        <section class="grade">
-            <article>
-                <img class="foto"
-                    src="https://images.unsplash.com/photo-1607006344380-b6775a0824a7?auto=format&fit=crop&w=800&q=80"
-                    onerror="this.onerror=null;this.src='https://placehold.co/600x400/eef4ee/20372c?text=Sab%C3%A3o+em+Barra';"
-                    alt="Sabão em barra">
-                <h3>Sabão em barra</h3>
-                <p>Barras artesanais para o uso da casa.</p>
-                <a class="btn" target="_blank" rel="noopener"
-                    href="https://wa.me/5581994229406?text=Ol%C3%A1%20Hosana!%20Quero%20o%20sab%C3%A3o%20em%20barra.">Pedir</a>
-            </article>
-            <article>
-                <img class="foto"
-                    src="https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?auto=format&fit=crop&w=800&q=80"
-                    onerror="this.onerror=null;this.src='https://placehold.co/600x400/eef4ee/20372c?text=Sabonete+Artesanal';"
-                    alt="Sabonete artesanal">
-                <h3>Sabonete artesanal</h3>
-                <p>Feito à mão, em barra.</p>
-                <a class="btn" target="_blank" rel="noopener"
-                    href="https://wa.me/5581994229406?text=Ol%C3%A1%20Hosana!%20Quero%20o%20sabonete%20artesanal.">Pedir</a>
-            </article>
-        </section>
+        <div class="lg:col-span-7">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-cream-200 shadow-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-6">
+              <div>
+                <label for="calc-type" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-2">Linha do Sabão</label>
+                <select id="calc-type" class="w-full px-4 py-3 rounded-xl bg-cream-50 border border-cream-200 text-sm font-medium text-sage-800 focus:outline-none focus:ring-2 focus:ring-sage-500/30">
+                  <option value="12">Sabão Caseiro Tradicional (R$ 12/barra)</option>
+                  <option value="15">Sabão Cremoso Corte Rústico (R$ 15/barra)</option>
+                  <option value="18">Sabonete Aveia & Mel (R$ 18/barra)</option>
+                </select>
+              </div>
+              <div>
+                <label for="calc-qty" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-2">
+                  Quantidade: <span id="calc-qty-label" class="text-sage-700 font-bold">12 barras</span>
+                </label>
+                <input id="calc-qty" type="range" min="5" max="50" value="12" class="w-full accent-sage-600 mt-2 cursor-pointer" />
+                <div class="flex justify-between text-[11px] text-stone-400 mt-1">
+                  <span>5 un</span>
+                  <span>25 un</span>
+                  <span>50 un</span>
+                </div>
+              </div>
+            </div>
 
-        <!-- Instruções de compra -->
-        <h2>Como pedir</h2>
-        <ol class="passos">
-            <li>Escolha o seu produto.</li>
-            <li>Toque em “Pedir” para abrir o WhatsApp.</li>
-            <li>Combine com a Hosana a quantidade, o pagamento e a entrega.</li>
-        </ol>
+            <div class="bg-cream-50 rounded-2xl p-5 border border-cream-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-stone-500">Valor estimado:</span>
+                  <span id="calc-discount-badge" class="px-2 py-0.5 rounded-full bg-sage-100 text-sage-700 text-[11px] font-bold">10% OFF</span>
+                </div>
+                <div class="flex items-baseline gap-2 mt-1">
+                  <span id="calc-total" class="font-serif text-3xl font-bold text-sage-800">R$ 129,60</span>
+                  <span id="calc-unit" class="text-xs text-stone-500">(R$ 10,80 / un)</span>
+                </div>
+              </div>
 
-        <!-- Contato e rodapé -->
-        <footer>
-            <h2>Faça seu pedido</h2>
-            <p>Responsável: Hosana<br>WhatsApp: (81) 99422-9406</p>
-            <a class="btn" target="_blank" rel="noopener" href="https://wa.me/5581994229406">Chamar a Hosana</a>
-        </footer>
-    </main>
+              <button id="calc-whatsapp-btn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold shadow-sm transition-all shrink-0">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Solicitar Lote no Zap</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <!-- Atalho fixo para WhatsApp -->
-    <a class="btn zap" target="_blank" rel="noopener" href="https://wa.me/5581994229406">WhatsApp</a>
+  <!-- About Hosana & Gallery Showcase -->
+  <section id="sobre" class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+          <div class="space-y-4">
+            <img src="sabão-artesanal.jpg" alt="Corte manual de sabão artesanal da Hosana" class="w-full h-56 sm:h-64 object-cover rounded-3xl shadow-md border border-cream-200" />
+            <div class="p-5 rounded-3xl bg-sage-600 text-white">
+              <p class="font-serif text-2xl font-bold">+500</p>
+              <p class="text-xs text-sage-100 mt-1">Barras entregues com carinho para famílias e clientes fiéis.</p>
+            </div>
+          </div>
+          <div class="space-y-4 pt-8">
+            <img src="sabao-barra.jpg" alt="Sabonete natural em barra nas mãos" class="w-full h-52 sm:h-60 object-cover rounded-3xl shadow-md border border-cream-200" />
+            <img src="Como-fazer-sabao-caseiro.webp" alt="Lote de sabão caseiro em cura natural" class="w-full h-44 object-cover rounded-3xl shadow-md border border-cream-200" />
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-honey-600">História & Processo</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-sage-800 mt-2">Feito à mão por Hosana, sem pressa</h2>
+          <p class="text-stone-600 leading-relaxed mt-4">
+            Na oficina da <strong>Hosiartesanal</strong>, cada lote nasce com atenção aos detalhes: ingredientes escolhidos a dedo, preparo cuidadoso, corte manual em barras generosas e tempo de cura respeitado para garantir firmeza, aroma suave e espuma cremosa.
+          </p>
+
+          <div class="mt-8 space-y-5">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-full bg-cream-200 text-sage-800 flex items-center justify-center shrink-0 font-serif font-bold">01</div>
+              <div>
+                <h4 class="font-semibold text-sage-800">Seleção da Base</h4>
+                <p class="text-sm text-stone-600 mt-0.5">Óleos e extratos naturais combinados para limpar sem ressecar.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-full bg-cream-200 text-sage-800 flex items-center justify-center shrink-0 font-serif font-bold">02</div>
+              <div>
+                <h4 class="font-semibold text-sage-800">Corte Artesanal</h4>
+                <p class="text-sm text-stone-600 mt-0.5">Cada barra é cortada e inspecionada manualmente, mantendo textura rústica e autêntica.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-full bg-cream-200 text-sage-800 flex items-center justify-center shrink-0 font-serif font-bold">03</div>
+              <div>
+                <h4 class="font-semibold text-sage-800">Cura & Entrega</h4>
+                <p class="text-sm text-stone-600 mt-0.5">Secagem natural para máxima durabilidade na saboneteira ou na lavanderia.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials & FAQ -->
+  <section id="faq" class="py-16 bg-white border-t border-cream-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <!-- Testimonials -->
+        <div class="lg:col-span-5">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-honey-600">Quem usa recomenda</span>
+          <h2 class="font-serif text-3xl font-bold text-sage-800 mt-2 mb-6">Avaliações de Clientes</h2>
+
+          <div class="space-y-4">
+            <div class="p-5 rounded-2xl bg-cream-50 border border-cream-200">
+              <div class="flex items-center gap-1 text-honey-500 mb-2">
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              </div>
+              <p class="text-sm text-stone-700 italic">"O sabão em barra dura muito mais que os de mercado! Uso tanto para roupas delicadas quanto na cozinha, limpa super bem."</p>
+              <p class="text-xs font-semibold text-sage-800 mt-3">— Maria Clara, Recife</p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-cream-50 border border-cream-200">
+              <div class="flex items-center gap-1 text-honey-500 mb-2">
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              </div>
+              <p class="text-sm text-stone-700 italic">"O sabonete de aveia deixou minha pele super macia. Atendimento da Hosana no WhatsApp foi rapidinho e muito atencioso."</p>
+              <p class="text-xs font-semibold text-sage-800 mt-3">— Juliana Souza, Olinda</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Accordion -->
+        <div class="lg:col-span-7">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-honey-600">Tire suas dúvidas</span>
+          <h2 class="font-serif text-3xl font-bold text-sage-800 mt-2 mb-6">Perguntas Frequentes</h2>
+
+          <div id="faq-list" class="space-y-3">
+            <div class="faq-item rounded-2xl border border-cream-200 bg-cream-50/50 overflow-hidden">
+              <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sage-800 text-sm sm:text-base">
+                <span>Como faço para comprar ou encomendar?</span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-sage-600 transition-transform duration-200"></i>
+              </button>
+              <div class="faq-content hidden px-5 pb-4 text-sm text-stone-600 leading-relaxed">
+                É super simples! Você pode adicionar os sabões na sua sacola aqui no site e clicar em "Enviar Pedido no WhatsApp", ou falar direto com a Hosana pelo número (81) 99622-9606.
+              </div>
+            </div>
+
+            <div class="faq-item rounded-2xl border border-cream-200 bg-cream-50/50 overflow-hidden">
+              <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sage-800 text-sm sm:text-base">
+                <span>Vocês fazem entregas em Recife e Região Metropolitana?</span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-sage-600 transition-transform duration-200"></i>
+              </button>
+              <div class="faq-content hidden px-5 pb-4 text-sm text-stone-600 leading-relaxed">
+                Sim! Combinamos entrega local em Recife e região ou retirada, além de envio pelos Correios para outras cidades mediante consulta do frete no WhatsApp.
+              </div>
+            </div>
+
+            <div class="faq-item rounded-2xl border border-cream-200 bg-cream-50/50 overflow-hidden">
+              <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sage-800 text-sm sm:text-base">
+                <span>Quais formas de pagamento são aceitas?</span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-sage-600 transition-transform duration-200"></i>
+              </button>
+              <div class="faq-content hidden px-5 pb-4 text-sm text-stone-600 leading-relaxed">
+                Aceitamos Pix, transferência e dinheiro na entrega/retirada. Para encomendas grandes personalizadas, combinamos os detalhes direto pelo WhatsApp.
+              </div>
+            </div>
+
+            <div class="faq-item rounded-2xl border border-cream-200 bg-cream-50/50 overflow-hidden">
+              <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sage-800 text-sm sm:text-base">
+                <span>Como conservar melhor o sabão artesanal?</span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-sage-600 transition-transform duration-200"></i>
+              </button>
+              <div class="faq-content hidden px-5 pb-4 text-sm text-stone-600 leading-relaxed">
+                Mantenha a barra em uma saboneteira vazada que não acumule água após o uso. Isso garante que o sabão permaneça firme e renda muito mais!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contato" class="bg-sage-800 text-cream-100 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-sage-700">
+        <div>
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="w-9 h-9 rounded-full bg-sage-600 text-white flex items-center justify-center">
+              <i data-lucide="leaf" class="w-4 h-4"></i>
+            </div>
+            <span class="font-serif text-xl font-bold text-white">Hosiartesanal</span>
+          </div>
+          <p class="text-sm text-sage-100/80 leading-relaxed max-w-xs">
+            Saboaria artesanal feita com carinho por Hosana. Qualidade, pureza e rendimento para o seu dia a dia.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-white text-sm uppercase tracking-wider mb-4">Atendimento Direto</h4>
+          <ul class="space-y-2.5 text-sm text-sage-100/90">
+            <li class="flex items-center gap-2">
+              <i data-lucide="user" class="w-4 h-4 text-honey-500"></i>
+              <span>Responsável: Hosana</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="message-circle" class="w-4 h-4 text-honey-500"></i>
+              <a href="https://wa.me/5581996229606" target="_blank" rel="noopener noreferrer" class="hover:text-white underline decoration-sage-500">WhatsApp: (81) 99622-9606</a>
+            </li>
+            <li class="flex items-center gap-2">
+              <i data-lucide="map-pin" class="w-4 h-4 text-honey-500"></i>
+              <span>Recife — Pernambuco</span>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-semibold text-white text-sm uppercase tracking-wider mb-4">Peça Agora</h4>
+          <p class="text-sm text-sage-100/80 mb-4">Tem alguma dúvida ou quer encomendar seu kit? Chame no WhatsApp!</p>
+          <a href="https://wa.me/5581996229606?text=Ol%C3%A1%20Hosana!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-honey-500 hover:bg-honey-600 text-white text-sm font-semibold transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Chamar no WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sage-100/60">
+        <p>© <span id="year-now">2026</span> Hosiartesanal — Saboaria Artesanal por Hosana.</p>
+        <p>Feito à mão com ingredientes naturais.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a
+    href="https://wa.me/5581996229606?text=Ol%C3%A1%20Hosana!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Falar com Hosana no WhatsApp"
+    class="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold text-sm shadow-lg shadow-emerald-900/20 transition-transform hover:scale-105"
+  >
+    <i data-lucide="message-circle" class="w-5 h-5"></i>
+    <span class="hidden sm:inline">Pedir no Zap</span>
+  </a>
+
+  <!-- Product Detail Modal -->
+  <div id="product-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/50 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-cream-200 animate-fadeIn">
+      <div class="relative h-64">
+        <img id="modal-img" src="" alt="" class="w-full h-full object-cover" />
+        <button id="close-modal-btn" type="button" aria-label="Fechar" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-stone-800 flex items-center justify-center shadow">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-6">
+        <span id="modal-tag" class="inline-block px-2.5 py-1 rounded-full bg-sage-50 text-sage-700 text-xs font-semibold mb-2"></span>
+        <div class="flex items-start justify-between gap-4">
+          <h3 id="modal-title" class="font-serif text-2xl font-bold text-sage-800"></h3>
+          <span id="modal-price" class="font-bold text-xl text-honey-600 shrink-0"></span>
+        </div>
+        <p id="modal-weight" class="text-xs text-stone-500 mt-1"></p>
+        <p id="modal-desc" class="text-sm text-stone-600 leading-relaxed mt-3"></p>
+        <div class="mt-4 pt-4 border-t border-cream-200">
+          <p class="text-xs font-semibold uppercase tracking-wider text-stone-500 mb-2">Destaques</p>
+          <ul id="modal-highlights" class="space-y-1.5 text-sm text-stone-700"></ul>
+        </div>
+        <div class="mt-6 flex gap-3">
+          <button id="modal-add-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold transition-colors">
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            <span>Adicionar à Sacola</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-over Cart Drawer -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50 flex justify-end bg-stone-900/45 backdrop-blur-xs">
+    <div class="bg-cream-50 w-full max-w-md h-full flex flex-col shadow-2xl border-l border-cream-200">
+      <div class="px-6 py-5 bg-white border-b border-cream-200 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-sage-600"></i>
+          <h3 class="font-serif text-xl font-bold text-sage-800">Sua Sacola</h3>
+        </div>
+        <button id="close-cart-btn" type="button" aria-label="Fechar sacola" class="p-2 rounded-full hover:bg-cream-100 text-stone-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+      <div id="cart-footer" class="p-6 bg-white border-t border-cream-200 space-y-4">
+        <div>
+          <label for="customer-name" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1.5">Seu Nome (opcional)</label>
+          <input id="customer-name" type="text" placeholder="Ex: Ana Paula" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500/30" />
+        </div>
+
+        <div class="flex items-center justify-between text-base font-bold text-sage-800 pt-1">
+          <span>Total estimado</span>
+          <span id="cart-total" class="font-serif text-2xl">R$ 0,00</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2.5">
+          <button id="checkout-whatsapp-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold text-sm shadow-sm transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Enviar Pedido no WhatsApp</span>
+          </button>
+          <button id="copy-order-btn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-cream-100 hover:bg-cream-200 text-sage-800 font-medium text-xs transition-colors">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Copiar resumo do pedido</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed top-20 right-4 z-50 max-w-xs bg-sage-800 text-white px-4 py-3 rounded-2xl shadow-lg text-sm flex items-center gap-2.5">
+    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-300 shrink-0"></i>
+    <span id="toast-msg">Item adicionado à sacola!</span>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "5581996229606";
+
+    const PRODUCTS = [
+      {
+        id: "sabao-aveia-mel",
+        name: "Sabonete Natural Aveia & Extratos",
+        category: "banho",
+        tag: "Banho & Pele",
+        price: 18.00,
+        weight: "130g • Barra anatômica",
+        image: "sabao-barra.jpg",
+        shortDesc: "Toque suave com flocos naturais que limpam e hidratam delicadamente no banho diário.",
+        highlights: [
+          "Espuma cremosa e perfume suave",
+          "Ideal para peles sensíveis e uso diário",
+          "Produção artesanal em pequenos lotes"
+        ]
+      },
+      {
+        id: "sabao-corte-rustico",
+        name: "Barra Cremosa Corte Rústico",
+        category: "casa",
+        tag: "Uso Versátil",
+        price: 15.00,
+        weight: "200g • Corte manual",
+        image: "sabão-artesanal.jpg",
+        shortDesc: "Barra generosa cortada à mão, textura macia e altíssimo poder de limpeza sem agredir as mãos.",
+        highlights: [
+          "Ótima para roupas delicadas, panos e uso geral",
+          "Não deixa resíduos pesados nos tecidos",
+          "Rendimento superior à média tradicional"
+        ]
+      },
+      {
+        id: "sabao-caseiro-tradicional",
+        name: "Sabão Caseiro Cura Lenta",
+        category: "casa",
+        tag: "Mais Vendido",
+        price: 12.00,
+        weight: "180g • Cura natural",
+        image: "Como-fazer-sabao-caseiro.webp",
+        shortDesc: "A receita clássica da Hosana, curada lentamente para entregar uma barra firme e econômica.",
+        highlights: [
+          "Firmeza extra: não derrete na saboneteira",
+          "Desengordura louças e tira manchas com facilidade",
+          "Receita tradicional com acabamento cuidado"
+        ]
+      },
+      {
+        id: "kit-familia-6",
+        name: "Kit Econômico Família (6 Barras)",
+        category: "kits",
+        tag: "Economia",
+        price: 65.00,
+        weight: "6x 180g • Lote misto",
+        image: "Como-fazer-sabao-caseiro.webp",
+        shortDesc: "Leve 6 barras do Sabão Caseiro Cura Lenta com preço especial para abastecer a casa o mês inteiro.",
+        highlights: [
+          "Economia garantida em relação à unidade",
+          "Embalado com cuidado para durar meses",
+          "Perfeito para lavanderia e cozinha"
+        ]
+      },
+      {
+        id: "kit-cuidado-diario",
+        name: "Combo Pele & Casa Hosiartesanal",
+        category: "kits",
+        tag: "Kit Presente",
+        price: 42.00,
+        weight: "3 barras selecionadas",
+        image: "sabao-barra.jpg",
+        shortDesc: "Uma seleção especial com 1 Sabonete Aveia, 1 Barra Corte Rústico e 1 Sabão Caseiro Tradicional.",
+        highlights: [
+          "Ideal para experimentar toda a linha da Hosana",
+          "Ótima opção para presentear com afeto",
+          "Pronta entrega sob consulta"
+        ]
+      },
+      {
+        id: "lote-corte-fresco",
+        name: "Pacote 4 Barras Corte Artesanal",
+        category: "banho",
+        tag: "Custo-Benefício",
+        price: 54.00,
+        weight: "4x 200g • Corte manual",
+        image: "sabão-artesanal.jpg",
+        shortDesc: "Quatro barras robustas cortadas à mão para quem não abre mão da qualidade artesanal no dia a dia.",
+        highlights: [
+          "Barras grandes que podem ser divididas se desejar",
+          "Espuma rica e limpeza gentil",
+          "Preparo recente e estoque renovado"
+        ]
+      }
+    ];
+
+    let state = {
+      category: "todos",
+      search: "",
+      cart: [],
+      modalProductId: null
+    };
+
+    try {
+      const savedCart = localStorage.getItem("hosiartesanal_cart");
+      if (savedCart) state.cart = JSON.parse(savedCart);
+    } catch (e) {}
+
+    function saveCart() {
+      try {
+        localStorage.setItem("hosiartesanal_cart", JSON.stringify(state.cart));
+      } catch (e) {}
+    }
+
+    function formatBRL(value) {
+      return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      const toastMsg = document.getElementById("toast-msg");
+      toastMsg.textContent = message;
+      toast.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2800);
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("products-grid");
+      const empty = document.getElementById("empty-products");
+
+      const filtered = PRODUCTS.filter((p) => {
+        const matchCat = state.category === "todos" || p.category === state.category;
+        const q = state.search.trim().toLowerCase();
+        const matchSearch =
+          !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.shortDesc.toLowerCase().includes(q) ||
+          p.tag.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      grid.innerHTML = filtered
+        .map(
+          (p) => `
+          <article class="card-hover bg-white rounded-3xl overflow-hidden border border-cream-200 flex flex-col">
+            <div class="relative h-60 overflow-hidden bg-cream-100 cursor-pointer" data-open-modal="${p.id}">
+              <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 text-sage-800 text-xs font-semibold shadow-sm">
+                ${p.tag}
+              </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="font-serif text-xl font-bold text-sage-800 leading-snug cursor-pointer hover:text-sage-600" data-open-modal="${p.id}">
+                  ${p.name}
+                </h3>
+                <span class="font-bold text-lg text-honey-600 shrink-0">${formatBRL(p.price)}</span>
+              </div>
+              <p class="text-xs text-stone-400 font-medium mt-1">${p.weight}</p>
+              <p class="text-sm text-stone-600 leading-relaxed mt-3 flex-1">${p.shortDesc}</p>
+
+              <div class="mt-5 pt-4 border-t border-cream-100 flex items-center gap-2.5">
+                <button type="button" data-add-cart="${p.id}" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold transition-colors">
+                  <i data-lucide="plus" class="w-4 h-4"></i>
+                  <span>Adicionar</span>
+                </button>
+                <button type="button" data-open-modal="${p.id}" class="px-3.5 py-2.5 rounded-full bg-cream-100 hover:bg-cream-200 text-sage-800 text-xs font-semibold transition-colors">
+                  Detalhes
+                </button>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+
+      lucide.createIcons();
+    }
+
+    function addToCart(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+      const existing = state.cart.find((item) => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id: productId, qty: 1 });
+      }
+      saveCart();
+      renderCart();
+      showToast(`"${product.name}" adicionado à sacola!`);
+    }
+
+    function updateCartQty(productId, delta) {
+      const idx = state.cart.findIndex((i) => i.id === productId);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) {
+        state.cart.splice(idx, 1);
+      }
+      saveCart();
+      renderCart();
+    }
+
+    function renderCart() {
+      const badge = document.getElementById("cart-badge");
+      const container = document.getElementById("cart-items");
+      const totalEl = document.getElementById("cart-total");
+      const footer = document.getElementById("cart-footer");
+
+      const totalCount = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      badge.textContent = totalCount;
+
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-14">
+            <div class="w-14 h-14 rounded-full bg-cream-200 text-sage-700 flex items-center justify-center mx-auto mb-4">
+              <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+            </div>
+            <p class="font-serif text-lg font-semibold text-sage-800">Sua sacola está vazia</p>
+            <p class="text-sm text-stone-500 mt-1">Escolha alguns sabões artesanais para montar seu pedido.</p>
+          </div>
+        `;
+        footer.classList.add("opacity-50", "pointer-events-none");
+        totalEl.textContent = formatBRL(0);
+        lucide.createIcons();
+        return;
+      }
+
+      footer.classList.remove("opacity-50", "pointer-events-none");
+      let total = 0;
+
+      container.innerHTML = state.cart
+        .map((item) => {
+          const p = PRODUCTS.find((prod) => prod.id === item.id);
+          if (!p) return "";
+          const lineTotal = p.price * item.qty;
+          total += lineTotal;
+          return `
+            <div class="flex gap-3.5 p-3.5 rounded-2xl bg-white border border-cream-200">
+              <img src="${p.image}" alt="${p.name}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+              <div class="flex-1 min-w-0">
+                <h4 class="font-semibold text-sm text-sage-800 truncate">${p.name}</h4>
+                <p class="text-xs text-honey-600 font-semibold mt-0.5">${formatBRL(p.price)} cada</p>
+                <div class="flex items-center justify-between mt-2.5">
+                  <div class="inline-flex items-center gap-2 bg-cream-100 rounded-full px-2 py-0.5 border border-cream-200">
+                    <button type="button" data-qty-minus="${p.id}" class="w-6 h-6 flex items-center justify-center text-stone-700 hover:text-sage-700 font-bold">-</button>
+                    <span class="text-xs font-bold min-w-[16px] text-center">${item.qty}</span>
+                    <button type="button" data-qty-plus="${p.id}" class="w-6 h-6 flex items-center justify-center text-stone-700 hover:text-sage-700 font-bold">+</button>
+                  </div>
+                  <span class="text-sm font-bold text-sage-800">${formatBRL(lineTotal)}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      totalEl.textContent = formatBRL(total);
+      lucide.createIcons();
+    }
+
+    function buildOrderSummaryText() {
+      const name = document.getElementById("customer-name").value.trim();
+      let total = 0;
+      const lines = state.cart
+        .map((item) => {
+          const p = PRODUCTS.find((prod) => prod.id === item.id);
+          if (!p) return "";
+          const sub = p.price * item.qty;
+          total += sub;
+          return `• ${item.qty}x ${p.name} (${formatBRL(sub)})`;
+        })
+        .filter(Boolean);
+
+      return [
+        `Olá Hosana! Gostaria de fazer um pedido na Hosiartesanal:`,
+        name ? `Cliente: ${name}` : null,
+        "",
+        ...lines,
+        "",
+        `Total estimado: ${formatBRL(total)}`
+      ]
+        .filter((line) => line !== null)
+        .join("\n");
+    }
+
+    function openProductModal(productId) {
+      const p = PRODUCTS.find((item) => item.id === productId);
+      if (!p) return;
+      state.modalProductId = p.id;
+      document.getElementById("modal-img").src = p.image;
+      document.getElementById("modal-img").alt = p.name;
+      document.getElementById("modal-tag").textContent = p.tag;
+      document.getElementById("modal-title").textContent = p.name;
+      document.getElementById("modal-price").textContent = formatBRL(p.price);
+      document.getElementById("modal-weight").textContent = p.weight;
+      document.getElementById("modal-desc").textContent = p.shortDesc;
+      document.getElementById("modal-highlights").innerHTML = p.highlights
+        .map(
+          (h) => `
+          <li class="flex items-center gap-2">
+            <i data-lucide="check" class="w-4 h-4 text-sage-600 shrink-0"></i>
+            <span>${h}</span>
+          </li>`
+        )
+        .join("");
+      document.getElementById("product-modal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function updateCalculator() {
+      const basePrice = Number(document.getElementById("calc-type").value);
+      const qty = Number(document.getElementById("calc-qty").value);
+      document.getElementById("calc-qty-label").textContent = `${qty} barras`;
+
+      let discount = 0;
+      if (qty >= 25) discount = 0.18;
+      else if (qty >= 10) discount = 0.10;
+
+      const unitPrice = basePrice * (1 - discount);
+      const total = unitPrice * qty;
+
+      const badge = document.getElementById("calc-discount-badge");
+      if (discount > 0) {
+        badge.textContent = `${Math.round(discount * 100)}% OFF`;
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+
+      document.getElementById("calc-total").textContent = formatBRL(total);
+      document.getElementById("calc-unit").textContent = `(${formatBRL(unitPrice)} / un)`;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderProducts();
+      renderCart();
+      updateCalculator();
+      lucide.createIcons();
+
+      // Mobile menu
+      const mobileBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      mobileBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+      document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+        link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+      });
+
+      // Category filter buttons
+      document.getElementById("category-filters").addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-btn");
+        if (!btn) return;
+        state.category = btn.dataset.category;
+        document.querySelectorAll(".filter-btn").forEach((b) => {
+          b.classList.remove("bg-sage-600", "text-white", "shadow-sm");
+          b.classList.add("bg-white", "text-stone-700", "border", "border-cream-200");
+        });
+        btn.classList.add("bg-sage-600", "text-white", "shadow-sm");
+        btn.classList.remove("bg-white", "text-stone-700", "border", "border-cream-200");
+        renderProducts();
+      });
+
+      // Search input
+      document.getElementById("product-search").addEventListener("input", (e) => {
+        state.search = e.target.value;
+        renderProducts();
+      });
+
+      document.getElementById("reset-filters-btn").addEventListener("click", () => {
+        state.category = "todos";
+        state.search = "";
+        document.getElementById("product-search").value = "";
+        document.querySelectorAll(".filter-btn").forEach((b) => {
+          const isAll = b.dataset.category === "todos";
+          b.classList.toggle("bg-sage-600", isAll);
+          b.classList.toggle("text-white", isAll);
+          b.classList.toggle("bg-white", !isAll);
+          b.classList.toggle("text-stone-700", !isAll);
+        });
+        renderProducts();
+      });
+
+      // Product grid actions
+      document.getElementById("products-grid").addEventListener("click", (e) => {
+        const addBtn = e.target.closest("[data-add-cart]");
+        if (addBtn) {
+          addToCart(addBtn.dataset.addCart);
+          return;
+        }
+        const modalTrigger = e.target.closest("[data-open-modal]");
+        if (modalTrigger) {
+          openProductModal(modalTrigger.dataset.openModal);
+        }
+      });
+
+      // Modal controls
+      const modal = document.getElementById("product-modal");
+      document.getElementById("close-modal-btn").addEventListener("click", () => modal.classList.add("hidden"));
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) modal.classList.add("hidden");
+      });
+      document.getElementById("modal-add-btn").addEventListener("click", () => {
+        if (state.modalProductId) {
+          addToCart(state.modalProductId);
+          modal.classList.add("hidden");
+        }
+      });
+
+      // Cart drawer controls
+      const cartDrawer = document.getElementById("cart-drawer");
+      document.getElementById("open-cart-btn").addEventListener("click", () => cartDrawer.classList.remove("hidden"));
+      document.getElementById("close-cart-btn").addEventListener("click", () => cartDrawer.classList.add("hidden"));
+      cartDrawer.addEventListener("click", (e) => {
+        if (e.target === cartDrawer) cartDrawer.classList.add("hidden");
+      });
+
+      document.getElementById("cart-items").addEventListener("click", (e) => {
+        const minus = e.target.closest("[data-qty-minus]");
+        if (minus) updateCartQty(minus.dataset.qtyMinus, -1);
+        const plus = e.target.closest("[data-qty-plus]");
+        if (plus) updateCartQty(plus.dataset.qtyPlus, 1);
+      });
+
+      document.getElementById("checkout-whatsapp-btn").addEventListener("click", () => {
+        if (state.cart.length === 0) return;
+        const text = encodeURIComponent(buildOrderSummaryText());
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank", "noopener,noreferrer");
+      });
+
+      document.getElementById("copy-order-btn").addEventListener("click", () => {
+        if (state.cart.length === 0) return;
+        const summary = buildOrderSummaryText();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summary).then(() => showToast("Resumo copiado! Cole no WhatsApp."));
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = summary;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("Resumo copiado! Cole no WhatsApp.");
+        }
+      });
+
+      // Calculator controls
+      document.getElementById("calc-type").addEventListener("change", updateCalculator);
+      document.getElementById("calc-qty").addEventListener("input", updateCalculator);
+      document.getElementById("calc-whatsapp-btn").addEventListener("click", () => {
+        const select = document.getElementById("calc-type");
+        const optionText = select.options[select.selectedIndex].text;
+        const qty = document.getElementById("calc-qty").value;
+        const total = document.getElementById("calc-total").textContent;
+        const msg = encodeURIComponent(
+          `Olá Hosana! Gostaria de encomendar um lote personalizado:\n• Produto: ${optionText}\n• Quantidade: ${qty} barras\n• Valor estimado: ${total}`
+        );
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank", "noopener,noreferrer");
+      });
+
+      // FAQ Accordion
+      document.getElementById("faq-list").addEventListener("click", (e) => {
+        const toggle = e.target.closest(".faq-toggle");
+        if (!toggle) return;
+        const item = toggle.closest(".faq-item");
+        const content = item.querySelector(".faq-content");
+        const icon = toggle.querySelector("svg");
+        const isOpen = !content.classList.contains("hidden");
+        content.classList.toggle("hidden", isOpen);
+        if (icon) icon.style.transform = isOpen ? "rotate(0deg)" : "rotate(180deg)";
+      });
+    });
+  </script>
 </body>
-
 </html>
